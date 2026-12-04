@@ -79,4 +79,9 @@ public function complete(): void
     {
         $this->status = TaskStatus::Done;
     }
+
+    public function getStatusLabel(): string
+{
+return $this->status->value;
+}
 }
