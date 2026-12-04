@@ -2,7 +2,6 @@
 
 namespace App\Controller\Admin;
 
-use App\Entity\Task;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
@@ -29,6 +28,6 @@ final class DashboardController extends AbstractDashboardController
         public function configureMenuItems(): iterable
     {
         yield MenuItem::linkToDashboard('Overview', 'fa fa-home');
-        yield MenuItem::linkToCrud('Tasks', 'fa fa-list', Task::class);
+        yield MenuItem::linkTo(TaskCrudController::class, 'Tasks', 'fa fa-list');
     }
 }
